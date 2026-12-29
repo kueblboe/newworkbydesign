@@ -2,9 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found | New Work by Design</title>
 <script>
-// Old shop and blog addresses without a forwarding page of their own go to the same address on the shop.
-if (/^\/(b|blog|collection|order|posts)\//.test(location.pathname) || location.pathname === '/order')
-  location.replace('https://shop.newworkbydesign.com' + location.pathname.replace(/\/$/, '') + location.search);
+// Old shop and blog addresses without a forwarding page of their own go to the same page on Payhip.
+var p = location.pathname.replace(/\/$/, ''), to = '';
+if (/^\/(b|order)(\/|$)/.test(p)) to = 'https://payhip.com' + p + location.search;
+else if (/^\/(blog|collection|posts)\//.test(p)) to = 'https://payhip.com/NewWorkbyDesign' + p;
+else if (/^\/(users|account|student|course|courses)(\/|$)/.test(p)) to = 'https://payhip.com/NewWorkbyDesign/users/login';
+if (to) location.replace(to);
 </script>
 <style>
 @font-face{font-family:Rubik;src:url(/assets/rubik.woff2) format("woff2");font-weight:300 900}
@@ -12,5 +15,5 @@ body{margin:0;background:#000;color:#fff;font:19px/1.55 Rubik,system-ui,sans-ser
 main{max-width:34em;margin:0 auto;padding:18vh 20px}h1{font-size:clamp(34px,6vw,52px);line-height:1.08;margin:0 0 16px}a{color:#FFFB70}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style></head>
 <body><main><h1>This page doesn’t exist</h1>
-<p>Start at the <a href="/">homepage</a> or browse the <a href="https://shop.newworkbydesign.com/articles">articles</a>.</p>
+<p>Start at the <a href="/">homepage</a> or browse the <a href="https://payhip.com/NewWorkbyDesign/articles">articles</a>.</p>
 <p lang="de">Diese Seite gibt es nicht. Zur <a href="/de/">Startseite auf Deutsch</a>.</p></main></body></html>
